@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="WG MC — Management / Consulting">
+  <g>
+    <rect x="10" y="34" width="7" height="16" fill="#4E9A1F"/>
+    <rect x="20" y="26" width="7" height="24" fill="#4E9A1F"/>
+    <rect x="30" y="16" width="7" height="34" fill="#4E9A1F"/>
+    <path d="M8 50 H40" stroke="#3E7FD1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 20 L42 8 L42 16" fill="none" stroke="#3E7FD1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 20 L42 8" stroke="#3E7FD1" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="56" y="30" font-family="Poppins, sans-serif" font-weight="800" font-size="16" fill="#2B2B2B">WG MC</text>
+  <text x="56" y="44" font-family="Poppins, sans-serif" font-size="7.5" letter-spacing="1" fill="#5A5A5A">MANAGEMENT / CONSULTING</text>
+</svg>

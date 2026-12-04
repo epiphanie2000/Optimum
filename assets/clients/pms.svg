@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="Prestige Millenium Services SARL">
+  <g transform="translate(4,4)">
+    <path d="M28 4 A24 24 0 1 0 51 42" fill="none" stroke="#8A1414" stroke-width="6" stroke-linecap="round"/>
+    <path d="M28 52 A20 20 0 1 1 6 20" fill="none" stroke="#1D6FB8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="66" y="30" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="18" letter-spacing="1" fill="#8A1414">P.M.S</text>
+  <text x="66" y="46" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="7.5" letter-spacing="0.3" fill="#8A1414">PRESTIGE MILLENIUM SERVICES</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="WG Métallique">
+  <defs>
+    <linearGradient id="wgm-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D7BC9"/>
+      <stop offset="1" stop-color="#2E9BE0"/>
+    </linearGradient>
+    <linearGradient id="wgm-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6FB92C"/>
+      <stop offset="1" stop-color="#A4D65E"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 8 L28 26 L48 8 L48 20 L28 38 L8 20 Z" fill="url(#wgm-blue)"/>
+  <path d="M14 24 L28 36 L42 24 L42 34 L28 46 L14 34 Z" fill="url(#wgm-green)"/>
+  <text x="60" y="30" font-family="Poppins, sans-serif" font-weight="800" font-size="14" fill="#1D7BC9">WG MÉTALLIQUE</text>
+  <text x="60" y="43" font-family="Poppins, sans-serif" font-size="7" fill="#1D7BC9">Construction métallique</text>
+</svg>
