@@ -1,7 +1,7 @@
 # Optimum Graphic — site web
 
 Site vitrine d'**Optimum Graphic**, studio graphique et atelier d'impression d'Optimum Group SARL
-(Makepe, Montana City, Douala). Adresse prévue : https://graphic.opti-grp.com
+(Makepe, Montana City, Douala). Adresse prévue : https://optimum-graphic.com
 
 Construit avec [Astro](https://astro.build) : un site statique (HTML/CSS), rapide et bien référencé.
 

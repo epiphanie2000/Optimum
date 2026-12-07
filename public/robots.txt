@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://graphic.opti-grp.com/sitemap.xml
+Sitemap: https://optimum-graphic.com/sitemap.xml
