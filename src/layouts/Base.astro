@@ -1,0 +1,148 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { site, nav, waLink } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — Studio graphique et impression à Douala`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, Astro.site).href;
+const year = new Date().getFullYear();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  parentOrganization: { '@type': 'Organization', name: site.group },
+  description: site.description,
+  url: Astro.site?.href,
+  email: site.email,
+  telephone: site.phones[0].tel,
+  address: { '@type': 'PostalAddress', streetAddress: 'Makepe, Montana City', addressLocality: 'Douala', addressCountry: 'CM' },
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0e0e10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-head">
+      <div class="wrap bar">
+        <a href="/" class="brand" aria-label="Optimum Graphic, accueil"><Logo /></a>
+        <nav aria-label="Navigation principale">
+          <ul>
+            {nav.map((l) => (
+              <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn primary small" href="/contact#devis">Demander un devis</a>
+        <details class="burger">
+          <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
+          <ul>
+            {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href="/contact#devis">Demander un devis</a></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <main id="contenu"><slot /></main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Un projet en tête ?<br /><em>Parlons-en.</em></h2>
+          <div class="actions">
+            <a class="btn primary" href="/contact#devis">Demander un devis</a>
+            <a class="btn" href={waLink()} target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <Logo />
+            <p class="muted">{site.tagline}</p>
+            <p class="muted">Une marque de {site.group}.</p>
+          </div>
+          <div>
+            <h3>Studio</h3>
+            <p class="muted">{site.address}</p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              {site.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.label}</a>{p.whatsapp && <span class="muted"> · WhatsApp</span>}</li>)}
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pages</h3>
+            <ul>
+              {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© {year} {site.group}. Tous droits réservés.</span>
+          <a href="/mentions-legales">Mentions légales</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; z-index: 100; }
+  .skip:focus { left: 8px; }
+  .site-head { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .brand { text-decoration: none; margin-right: auto; }
+  nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--muted); transition: color .2s; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--ink); }
+  nav a[aria-current='page'] { box-shadow: 0 2px 0 var(--accent); }
+  .btn.small { padding: 10px 18px; font-size: 14px; }
+  .burger { display: none; position: relative; }
+  .burger summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 50%; }
+  .burger summary::-webkit-details-marker { display: none; }
+  .burger summary span { width: 18px; height: 2px; background: var(--ink); display: block; }
+  .burger ul { position: absolute; right: 0; top: 54px; list-style: none; margin: 0; padding: 10px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); min-width: 220px; }
+  .burger li a { display: block; padding: 12px 14px; text-decoration: none; border-radius: 8px; }
+  .burger li a:hover { background: var(--line); }
+  @media (max-width: 900px) {
+    nav, .bar > .btn { display: none; }
+    .burger { display: block; }
+  }
+
+  .site-foot { border-top: 1px solid var(--line); padding-block: clamp(64px, 9vw, 110px) 32px; background: var(--bg-2); }
+  .cta { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; padding-bottom: 64px; border-bottom: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr .8fr; gap: 40px; padding-block: 48px; }
+  .cols h3 { font-family: var(--f-body); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+  .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .cols a { text-decoration: none; }
+  .cols a:hover { color: var(--accent); }
+  .cols p { margin-top: 12px; font-size: 15px; }
+  .muted { color: var(--muted); }
+  .legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); padding-top: 24px; border-top: 1px solid var(--line); }
+  .legal a { text-decoration: none; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
+</style>

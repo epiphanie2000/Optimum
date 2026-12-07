@@ -1,0 +1,24 @@
+---
+interface Props { num: string; title: string; short: string; items?: string[]; color: string; href?: string }
+const { num, title, short, items, color, href } = Astro.props;
+const Tag = href ? 'a' : 'article';
+---
+<Tag class={`card c-${color}`} href={href}>
+  <span class="num">{num}</span>
+  <h3>{title}</h3>
+  <p>{short}</p>
+  {items && <ul>{items.map((i) => <li>{i}</li>)}</ul>}
+  {href && <span class="more" aria-hidden="true">→</span>}
+</Tag>
+<style>
+  .card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 32px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; overflow: hidden; transition: border-color .25s, transform .25s; min-height: 280px; }
+  .card::before { content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 64px; background: var(--k); transition: width .35s; }
+  a.card:hover { border-color: var(--k); transform: translateY(-3px); }
+  a.card:hover::before { width: 100%; }
+  .c-c { --k: var(--cyan); } .c-m { --k: var(--magenta); } .c-y { --k: var(--yellow); } .c-g { --k: var(--accent); }
+  .num { font-family: var(--f-display); font-weight: 700; color: var(--k); font-size: 14px; letter-spacing: .1em; }
+  p { color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  li { font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .more { margin-top: auto; font-size: 22px; color: var(--k); }
+</style>

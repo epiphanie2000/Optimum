@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Portfolio from '../components/Portfolio.astro';
+import { services, steps, waLink } from '../data/site';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Studio graphique & impression · Douala</span>
+      <h1>Des images<br />qui font <em>vendre.</em></h1>
+      <div class="hero-foot">
+        <p class="lead">Logo, flyers, bâches, visuels pour les réseaux, enseignes, t-shirts : Optimum Graphic conçoit votre image et la produit, du premier croquis à la pose.</p>
+        <div class="actions">
+          <a class="btn primary" href="/contact#devis">Demander un devis</a>
+          <a class="btn" href={waLink()} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Ce que nous faisons</span>
+          <h2>Quatre métiers,<br />un seul interlocuteur.</h2>
+        </div>
+        <a class="link-arrow" href="/services">Tous nos services →</a>
+      </div>
+      <div class="cards">
+        {services.map((s) => <ServiceCard {...s} href={`/services#${s.slug}`} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Réalisations</span>
+          <h2>Le travail parle<br />de lui-même.</h2>
+        </div>
+        <a class="link-arrow" href="/realisations">Voir le portfolio →</a>
+      </div>
+      <Portfolio limit={6} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Notre méthode</span>
+        <h2>Simple, clair,<br /><em>sans surprise.</em></h2>
+        <p class="lead" style="margin-top:22px">Vous savez à chaque étape ce qui est fait, ce que cela coûte et quand c’est livré.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li><span>{String(i + 1).padStart(2, '0')}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-block: clamp(80px, 14vw, 180px) clamp(72px, 10vw, 130px); }
+  .hero h1 { margin-block: 22px 40px; max-width: 12ch; }
+  .hero-foot { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+  .bands { position: absolute; right: -6vw; top: 18%; width: min(46vw, 620px); display: grid; gap: 14px; transform: rotate(-14deg); pointer-events: none; opacity: .9; }
+  .bands i { height: clamp(16px, 2.4vw, 30px); border-radius: 0 999px 999px 0; display: block; }
+  .bands i:nth-child(1) { background: var(--cyan); width: 70%; margin-left: 30%; }
+  .bands i:nth-child(2) { background: var(--magenta); width: 82%; margin-left: 18%; }
+  .bands i:nth-child(3) { background: var(--yellow); width: 92%; margin-left: 8%; }
+  .bands i:nth-child(4) { background: var(--accent); width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bands i { animation: slide 1s cubic-bezier(.2,.7,.2,1) both; }
+    .bands i:nth-child(2) { animation-delay: .1s; } .bands i:nth-child(3) { animation-delay: .2s; } .bands i:nth-child(4) { animation-delay: .3s; }
+    @keyframes slide { from { transform: translateX(60%); opacity: 0; } }
+  }
+  @media (max-width: 900px) { .bands { opacity: .3; top: 1%; width: 70vw; } }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+  .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .steps li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding-block: 26px; border-top: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .steps span { font-family: var(--f-display); font-weight: 700; color: var(--accent); }
+  .steps p { color: var(--muted); margin-top: 6px; }
+</style>

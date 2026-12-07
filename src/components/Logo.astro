@@ -1,0 +1,27 @@
+---
+// Logo provisoire reconstruit en SVG à partir du logo Optimum Graphic.
+// À remplacer par le fichier officiel (public/logo-clair.svg) dès réception.
+interface Props { size?: number; withText?: boolean }
+const { size = 44, withText = true } = Astro.props;
+---
+<span class="logo">
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="30" r="27" fill="none" stroke="#d4952a" stroke-width="3"/>
+    <text x="31" y="38" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="24" fill="#f2f0ea" letter-spacing="-2">OG</text>
+    <path d="M24 48 Q40 47 55 36 L53 41 Q40 50 24 48Z" fill="#12b0ec"/>
+    <path d="M22 51 Q40 51 54 42 L52 47 Q38 55 22 51Z" fill="#e5157a"/>
+    <path d="M20 54 Q38 56 52 48 L50 53 Q36 60 20 54Z" fill="#ffd21f"/>
+  </svg>
+  {withText && (
+    <span class="words">
+      <b>OPTIMUM</b>
+      <small>GRAPHIC</small>
+    </span>
+  )}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .words { display: flex; flex-direction: column; line-height: 1; font-family: var(--f-display); }
+  .words b { font-weight: 700; font-size: 17px; letter-spacing: .06em; }
+  .words small { font-weight: 600; font-size: 10.5px; letter-spacing: .5em; color: var(--accent); margin-top: 4px; }
+</style>

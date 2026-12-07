@@ -1,28 +1,40 @@
-# Optimum Tech — site opti-grp.com
+# Optimum Graphic — site web
 
-Copie du site actuellement en ligne sur https://opti-grp.com, récupérée le 4 décembre 2026
-depuis l'hébergement Hostinger (`public_html` du domaine opti-grp.com).
+Site vitrine d'**Optimum Graphic**, studio graphique et atelier d'impression d'Optimum Group SARL
+(Makepe, Montana City, Douala). Adresse prévue : https://graphic.opti-grp.com
 
-## Contenu
+Construit avec [Astro](https://astro.build) : un site statique (HTML/CSS), rapide et bien référencé.
 
-Il s'agit de la **version compilée** (build de production Angular) : `index.html`,
-`main-3DSSFSX2.js`, `styles-WTQKHY5T.css`. Le code source Angular d'origine (composants,
-`angular.json`, etc.) n'était pas présent sur le serveur et n'est donc pas dans ce dépôt.
+## Pages
 
+| Adresse | Contenu |
+|---|---|
+| `/` | Accueil : accroche, 4 métiers, aperçu du portfolio, méthode |
+| `/services` | Identité visuelle, impression, design digital, signalétique et textile |
+| `/realisations` | Portfolio |
+| `/studio` | Présentation, valeurs, lien avec Optimum Group |
+| `/contact` | Formulaire de devis (envoi par WhatsApp ou e-mail) et coordonnées |
+| `/mentions-legales` | Mentions légales et données personnelles |
+
+## Modifier le contenu
+
+- **Coordonnées, services, étapes** : `src/data/site.ts`
+- **Portfolio** : ajouter les images dans `public/portfolio/`, puis une entrée dans `src/data/realisations.ts`.
+  Tant que la liste est vide, le site affiche des emplacements « Réalisations bientôt en ligne ».
+- **Couleurs et polices** : `src/styles/global.css` (or du logo `#d4952a`, cyan, magenta, jaune ; Montserrat + Inter)
+- **Logo** : `src/components/Logo.astro` contient une version provisoire, à remplacer par le fichier officiel.
+
+## Développement
+
+```bash
+npm install
+npm run dev      # aperçu local sur http://localhost:4321
+npm run build    # génère le site final dans dist/
 ```
-.htaccess          réécriture des routes Angular vers index.html + en-têtes de sécurité/cache
-index.html         page d'entrée
-main-*.js          application Angular compilée
-styles-*.css       styles compilés
-assets/            images (editorial, og, clients) et catalogue Optimum Academy 2026 (PDF)
-robots.txt, sitemap.xml, favicon.*
-```
 
-Non repris : `default.php` (page par défaut Hostinger) et
-`OptimumTech_Hostinger_Pret_A_Uploader.zip` (archive identique aux fichiers ci-dessus).
+Le contenu de `dist/` (avec son `.htaccess`) est ce qui doit être publié dans `public_html` sur Hostinger.
 
-## Déploiement
+## Archive
 
-La racine du dépôt correspond directement à `public_html`. Le fichier `.htaccess` est
-indispensable pour que les routes (`/solutions`, `/optimum-academie`, `/contact`) ne
-renvoient pas d'erreur 404.
+`archive/optimum-tech-2026/` contient l'ancien site Optimum Tech (version compilée) récupéré sur
+opti-grp.com le 4 décembre 2026, conservé pour référence et pour réutiliser ses images.

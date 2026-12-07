@@ -1,0 +1,40 @@
+---
+import { realisations } from '../data/realisations';
+import { services } from '../data/site';
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const items = limit ? realisations.slice(0, limit) : realisations;
+---
+{items.length > 0 ? (
+  <div class="grid">
+    {items.map((r) => (
+      <figure>
+        <img src={r.image} alt={r.alt} loading="lazy" decoding="async" />
+        <figcaption><b>{r.titre}</b>{r.client && <span>{r.client}</span>}<small>{r.categorie}</small></figcaption>
+      </figure>
+    ))}
+  </div>
+) : (
+  <div class="grid soon">
+    {services.map((s) => (
+      <div class={`slot c-${s.color}`}>
+        <span class="tag">{s.title}</span>
+        <p>Réalisations bientôt en ligne</p>
+      </div>
+    ))}
+  </div>
+)}
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+  .grid.soon { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  figure { margin: 0; border-radius: var(--r); overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); }
+  figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s; }
+  figure:hover img { transform: scale(1.04); }
+  figcaption { padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+  figcaption span, figcaption small { color: var(--muted); font-size: 14px; }
+  .slot { aspect-ratio: 4 / 3; border-radius: var(--r); border: 1px dashed var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
+    background: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--k) 22%, transparent), transparent 60%), var(--bg-2); }
+  .c-c { --k: var(--cyan); } .c-m { --k: var(--magenta); } .c-y { --k: var(--yellow); } .c-g { --k: var(--accent); }
+  .tag { align-self: flex-start; font-size: 13px; font-weight: 600; border: 1px solid var(--k); color: var(--k); border-radius: 999px; padding: 4px 12px; }
+  .slot p { color: var(--muted); font-size: 15px; }
+</style>

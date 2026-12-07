@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services, waLink } from '../data/site';
+---
+<Base title="Contact et devis" description="Demandez un devis à Optimum Graphic à Makepe, Douala : par WhatsApp, téléphone, e-mail ou formulaire.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Parlons de<br />votre <em>projet.</em></h1>
+      <p class="lead">Décrivez votre besoin : nous revenons vers vous avec des pistes et un devis clair.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap grid">
+      <form id="devis" class="form" novalidate>
+        <h2>Demande de devis</h2>
+        <div class="row">
+          <label>Nom complet *<input name="nom" required autocomplete="name" /></label>
+          <label>Entreprise<input name="entreprise" autocomplete="organization" /></label>
+        </div>
+        <div class="row">
+          <label>Téléphone *<input name="tel" type="tel" required autocomplete="tel" placeholder="+237 …" /></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" /></label>
+        </div>
+        <fieldset>
+          <legend>Service souhaité *</legend>
+          <div class="chips">
+            {services.map((s) => <label class="chip"><input type="checkbox" name="service" value={s.title} /><span>{s.title}</span></label>)}
+          </div>
+        </fieldset>
+        <label>Votre projet *<textarea name="message" required rows="5" placeholder="Quantités, formats, délais, budget approximatif…"></textarea></label>
+        <p class="err" id="err" role="alert" hidden></p>
+        <div class="actions">
+          <button class="btn primary" type="submit" data-via="whatsapp">Envoyer par WhatsApp</button>
+          <button class="btn" type="submit" data-via="email">Envoyer par e-mail</button>
+        </div>
+        <p class="note">Le formulaire ouvre WhatsApp ou votre messagerie avec votre demande déjà rédigée. Vos informations servent uniquement à vous répondre.</p>
+      </form>
+
+      <aside class="info">
+        <div><h3>WhatsApp</h3><a class="big" href={waLink()} target="_blank" rel="noopener">{site.phones[0].label}</a></div>
+        <div><h3>Téléphone</h3>{site.phones.map((p) => <a href={`tel:${p.tel}`}>{p.label}</a>)}</div>
+        <div><h3>E-mail</h3><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div><h3>Studio</h3><p>{site.address}</p></div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ wa: site.whatsapp, email: site.email }}>
+  const form = document.getElementById('devis');
+  const err = document.getElementById('err');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const via = e.submitter?.dataset.via || 'whatsapp';
+    const d = new FormData(form);
+    const svc = d.getAll('service');
+    const missing = [];
+    if (!d.get('nom')?.trim()) missing.push('votre nom');
+    if (!d.get('tel')?.trim()) missing.push('votre téléphone');
+    if (!svc.length) missing.push('au moins un service');
+    if (!d.get('message')?.trim()) missing.push('la description du projet');
+    if (missing.length) { err.textContent = 'Merci d’indiquer ' + missing.join(', ') + '.'; err.hidden = false; return; }
+    err.hidden = true;
+    const lines = [
+      'Bonjour Optimum Graphic, je souhaite un devis.',
+      '',
+      'Nom : ' + d.get('nom'),
+      d.get('entreprise') ? 'Entreprise : ' + d.get('entreprise') : null,
+      'Téléphone : ' + d.get('tel'),
+      d.get('email') ? 'E-mail : ' + d.get('email') : null,
+      'Service(s) : ' + svc.join(', '),
+      '',
+      d.get('message'),
+    ].filter((l) => l !== null).join('\n');
+    const url = via === 'email'
+      ? `mailto:${email}?subject=${encodeURIComponent('Demande de devis – ' + svc.join(', '))}&body=${encodeURIComponent(lines)}`
+      : `https://wa.me/${wa}?text=${encodeURIComponent(lines)}`;
+    window.open(url, via === 'email' ? '_self' : '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .form { scroll-margin-top: 100px; display: grid; gap: 20px; padding: clamp(24px, 4vw, 44px); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); }
+  .form h2 { font-size: clamp(26px, 3vw, 34px); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+  input, textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; width: 100%; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; font-weight: 500; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; transition: .2s; }
+  .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { cursor: pointer; font: inherit; }
+  .err { color: #ff8a7a; font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .info { display: grid; gap: 28px; }
+  .info h3 { font-family: var(--f-body); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .info a { display: block; text-decoration: none; font-size: 18px; }
+  .info a:hover { color: var(--accent); }
+  .info .big { font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 3vw, 32px); color: var(--accent); }
+</style>

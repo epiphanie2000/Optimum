@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Mentions légales" description="Mentions légales et protection des données du site Optimum Graphic.">
+  <section class="page-hero">
+    <div class="wrap prose">
+      <span class="eyebrow">Informations</span>
+      <h1>Mentions légales</h1>
+      <h2>Éditeur</h2>
+      <p>Le site {Astro.site?.host} est édité par {site.group}, pour sa marque {site.name}.<br />Adresse : {site.address}<br />E-mail : <a href={`mailto:${site.email}`}>{site.email}</a> · Téléphone : {site.phones[0].label}</p>
+      <h2>Hébergement</h2>
+      <p>Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre — www.hostinger.com</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes, logos et réalisations présentés sur ce site appartiennent à {site.group} ou à leurs clients respectifs. Toute reproduction sans autorisation est interdite.</p>
+      <h2>Données personnelles</h2>
+      <p>Le formulaire de devis n’enregistre aucune donnée sur ce site : il ouvre WhatsApp ou votre messagerie avec votre demande. Les informations que vous nous envoyez servent uniquement à répondre à votre demande et ne sont jamais revendues. Pour toute question ou demande de suppression, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { max-width: 760px; }
+  .prose h1 { font-size: clamp(40px, 6vw, 72px); }
+  .prose h2 { font-size: 22px; margin-top: 40px; margin-bottom: 10px; }
+  .prose p { color: var(--muted); }
+</style>
